@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Site - HOME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+            background-color: #000000; /* 背景は完全な漆黒 */
+            color: #ffffff; /* 文字は純白 */
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.05em; 
+        }
+
+        /* ナビゲーションバー（モノトーン） */
+        .navbar {
+            background-color: #000000;
+            border-bottom: 1px solid #222222;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #666666; 
+            text-decoration: none;
+            font-weight: 300;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+        /* HOMEがアクティブ（現在地）なので白く光る */
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* メインレイアウト */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+            padding: 40px 20px;
+            box-sizing: border-box; /* パディングによるハミ出し防止 */
+        }
+        
+        /* 中央のカード（ABOUTページと共通のデザイン） */
+        .card {
+            position: relative; 
+            background: #111111; /* 深いダークグレーで固定 */
+            padding: 60px 40px;
+            border-radius: 0px; 
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #222222; 
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+            overflow: hidden; 
+            box-sizing: border-box; /* パディングによるハミ出し防止 */
+        }
+
+        /* マウスを乗せたときに枠線と赤い影が浮き出る */
+        .card:hover {
+            border-color: #333333;
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        /* カードの下部に走る「赤い光の線」のギミック */
+        .card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px; 
+            background-color: #ff0033; /* 鮮やかなネオンレッド */
+            box-shadow: 0 0 10px #ff0033, 0 0 20px #ff0033; 
+            opacity: 0; 
+            transition: opacity 0.5s ease; 
+        }
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        /* タイトルとサブタイトル */
+        h1 { 
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 8px; 
+            margin: 0 0 10px 0;
+            color: #ffffff; 
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+        .subtitle { 
+            color: #666666; 
+            font-size: 11px; 
+            letter-spacing: 5px; 
+            margin-bottom: 45px; 
+        }
+
+        /* HOME専用：サイト内のコンテンツへの案内メニュー */
+        .home-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .menu-btn {
+            display: block;
+            text-decoration: none;
+            color: #a3a3a3;
+            border: 1px solid #222222;
+            background-color: #050505;
+            padding: 15px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+        }
+        /* ボタンにマウスを乗せると白く光り、少し右にズレるオシャレな動き */
+        .menu-btn:hover {
+            color: #ffffff;
+            border-color: #ffffff;
+            background-color: #111111;
+            transform: translateX(5px);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===================================================
+           ここからスマホ用の設定（画面幅が 600px 以下のとき）
+        =================================================== */
+        @media screen and (max-width: 600px) {
+            /* メニューの文字を少し小さくし、間隔を狭めて1行に収める */
+            .nav-links {
+                gap: 15px; 
+            }
+            .nav-links a {
+                font-size: 12px;
+                letter-spacing: 1px;
+            }
+
+            /* カード内の余白を少し削ってすっきりさせる */
+            .card {
+                padding: 40px 20px;
+            }
+
+            /* タイトル文字がはみ出さないように少し小さく */
+            h1 {
+                font-size: 26px;
+                letter-spacing: 5px;
+            }
+            .subtitle {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="works.html">WORKS</a></li>
+            <li><a href="games.html">GAMES</a></li>
+            <li><a href="news.html">NEWS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>WELCOME</h1>
+            <div class="subtitle">EXEEE OFFICIAL SITE</div>
+            
+            <div class="home-menu">
+                <a href="about.html" class="menu-btn">ABOUT</a>
+                <a href="works.html" class="menu-btn">WORKS</a>
+                <a href="games.html" class="menu-btn">GAMES</a>
+                <a href="news.html" class="menu-btn">NEWS</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

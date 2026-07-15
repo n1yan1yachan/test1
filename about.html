@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Site - PROFILE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+            background-color: #000000; /* 背景は完全な漆黒 */
+            color: #ffffff; /* 文字は純白 */
+            margin: 0;
+            padding: 0;
+            letter-spacing: 0.05em; 
+        }
+
+        /* ナビゲーションバー（モノトーン） */
+        .navbar {
+            background-color: #000000;
+            border-bottom: 1px solid #222222;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #666666; 
+            text-decoration: none;
+            font-weight: 300;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* メインレイアウト */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+            padding: 40px 20px;
+            box-sizing: border-box; /* パディングによるハミ出し防止 */
+        }
+        
+        /* 中央のカード（色は固定） */
+        .card {
+            position: relative; 
+            background: #111111; /* 深いダークグレーで固定 */
+            padding: 50px 40px;
+            border-radius: 0px; 
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #222222; 
+            /* 影と境界線の変化だけを滑らかにする */
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+            overflow: hidden; 
+            box-sizing: border-box; /* パディングによるハミ出し防止 */
+        }
+
+        /* マウスを乗せたときの設定（反転を無くし、枠線と影だけを微調整） */
+        .card:hover {
+            border-color: #333333; /* 枠線をほんの少し明るく */
+            /* 下部に赤く怪しい光のボカシ影を追加 */
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        /* カードの下部に走る「赤い光の線」 */
+        .card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px; 
+            background-color: #ff0033; /* 鮮やかなネオンレッド */
+            box-shadow: 0 0 10px #ff0033, 0 0 20px #ff0033; 
+            opacity: 0; /* 普段は隠しておく */
+            transition: opacity 0.5s ease; 
+        }
+
+        /* カードにマウスを乗せたら赤い光の線を表示 */
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        /* タイトルとサブタイトル */
+        h1 { 
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 6px; 
+            margin: 0 0 5px 0;
+            color: #ffffff; 
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+        .subtitle { 
+            color: #666666; 
+            font-size: 11px; 
+            letter-spacing: 4px; 
+            margin-bottom: 35px; 
+        }
+
+        /* メインアイコン画像 */
+        .main-avatar {
+            width: 130px;         
+            height: 130px;        
+            border-radius: 50%;   
+            object-fit: cover;    
+            border: 1px solid #333333; 
+            margin-bottom: 25px;  
+        }
+
+        /* 名前と紹介文 */
+        .name { 
+            font-size: 22px; 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+        .description { 
+            line-height: 2; 
+            font-size: 14px; 
+            font-weight: 300;
+            margin-bottom: 40px; 
+            color: #a3a3a3; /* 読みやすい中間グレー */
+        }
+
+        /* SNSリンクの並び */
+        .sns-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            border-top: 1px solid #222222;
+            padding-top: 35px;
+        }
+        
+        .sns-item {
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        .sns-item:hover {
+            transform: translateY(-3px); 
+        }
+        
+        /* SNSの丸アイコン */
+        .sns-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%; 
+            object-fit: cover;
+            border: 1px solid #333333;
+            background-color: #000000;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        /* SNSアイコンにマウスを乗せたら、少し白く光らせる */
+        .sns-item:hover .sns-icon {
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===================================================
+           ここからスマホ用の設定（画面幅が 600px 以下のとき）
+        =================================================== */
+        @media screen and (max-width: 600px) {
+            /* メニューの文字を少し小さくし、間隔を狭めて1行に収める */
+            .nav-links {
+                gap: 15px; 
+            }
+            .nav-links a {
+                font-size: 12px;
+                letter-spacing: 1px;
+            }
+
+            /* カード内の余白を少し削ってすっきりさせる */
+            .card {
+                padding: 40px 20px;
+            }
+
+            /* スマホ画面に合わせてアバター画像を少しだけ小さく */
+            .main-avatar {
+                width: 110px;
+                height: 110px;
+                margin-bottom: 20px;
+            }
+
+            /* タイトル・名前の文字サイズを調整 */
+            h1 {
+                font-size: 24px;
+                letter-spacing: 4px;
+            }
+            .name {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            .description {
+                font-size: 13px;
+                line-height: 1.8;
+                margin-bottom: 30px;
+            }
+
+            /* SNSアイコンのサイズもスマホ用に少し縮小 */
+            .sns-links {
+                gap: 20px;
+                padding-top: 25px;
+            }
+            .sns-icon {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html" class="active">ABOUT</a></li>
+            <li><a href="works.html">WORKS</a></li>
+            <li><a href="games.html">GAMES</a></li>
+            <li><a href="news.html">NEWS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>PROFILE</h1>
+            <div class="subtitle">WHO I AM</div>
+            
+            <img src="284404.jpg" alt="名前を設定" class="main-avatar">
+            
+            <div class="name">テスト1</div>
+            <p class="description">
+                よろしくお願いします。
+            </p>
+
+            <div class="sns-links">
+                <a href="https://x.com/exeeechan?s=20" target="_blank" class="sns-item">
+                    <img src="290907.jpg" alt="X" class="sns-icon">
+                </a>
+
+                <a href="https://www.youtube.com/channel/UC7S7OzBpqgPajH0plg1dXYA" target="_blank" class="sns-item">
+                    <img src="290906.jpg" alt="YouTube" class="sns-icon">
+                </a>
+
+                <a href="https://www.twitch.tv/m4joxcdxxx" target="_blank" class="sns-item">
+                    <img src="290902.jpg" alt="Twitch" class="sns-icon">
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
